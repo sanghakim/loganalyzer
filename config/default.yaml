@@ -1,0 +1,42 @@
+# Call Log Analyzer Configuration
+
+llm:
+  provider: "anthropic"
+  model: "claude-sonnet-4-20250514"
+  max_tokens: 4096
+  temperature: 0.1
+
+database:
+  sqlite_path: "data/call_logs.db"
+
+vector_db:
+  provider: "chromadb"
+  persist_dir: "data/chroma_db"
+  collection_name: "call_logs"
+  embedding_model: "all-MiniLM-L6-v2"
+
+ingestion:
+  batch_size: 5000
+  supported_formats:
+    - "text"
+    - "syslog"
+
+extraction:
+  call_id_patterns:
+    - '(?i)call[_\-\s]?id[:\s=]+([A-Za-z0-9\-_]+)'
+    - '(?i)session[_\-\s]?id[:\s=]+([A-Za-z0-9\-_]+)'
+
+refinement:
+  noise_patterns:
+    - '^\s*$'
+    - '^---+$'
+    - '^\*{3,}$'
+    - 'DEBUG.*heartbeat'
+
+search:
+  top_k: 10
+  similarity_threshold: 0.7
+
+analysis:
+  max_reference_cases: 5
+  summary_max_tokens: 2048

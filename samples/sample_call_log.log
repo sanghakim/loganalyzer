@@ -1,0 +1,52 @@
+2024-03-15 09:00:01.123 INFO [CallManager] Call initiated. call_id=CALL-20240315-001 session_id=SES-A100
+2024-03-15 09:00:01.234 INFO [Signaling] SIP INVITE sent. call_id=CALL-20240315-001
+2024-03-15 09:00:01.567 DEBUG [RTP] Media negotiation started. call_id=CALL-20240315-001 codec=AMR-WB
+2024-03-15 09:00:02.100 INFO [Signaling] 100 Trying received. call_id=CALL-20240315-001
+2024-03-15 09:00:02.890 INFO [Signaling] 180 Ringing received. call_id=CALL-20240315-001
+2024-03-15 09:00:05.001 INFO [Signaling] 200 OK received. call_id=CALL-20240315-001
+2024-03-15 09:00:05.050 INFO [RTP] Media session established. call_id=CALL-20240315-001 local_port=5060 remote_port=5062
+2024-03-15 09:00:05.100 INFO [CallManager] Call connected. call_id=CALL-20240315-001 duration_setup=3977ms
+2024-03-15 09:05:30.000 WARN [RTP] Packet loss detected. call_id=CALL-20240315-001 loss_rate=2.5%
+2024-03-15 09:05:31.000 WARN [QoS] MOS score degraded. call_id=CALL-20240315-001 mos=3.2
+2024-03-15 09:10:00.000 INFO [Signaling] BYE sent. call_id=CALL-20240315-001
+2024-03-15 09:10:00.100 INFO [CallManager] Call terminated normally. call_id=CALL-20240315-001 duration=599s
+
+2024-03-15 09:15:00.000 INFO [CallManager] Call initiated. call_id=CALL-20240315-002 session_id=SES-B200
+2024-03-15 09:15:00.100 INFO [Signaling] SIP INVITE sent. call_id=CALL-20240315-002
+2024-03-15 09:15:00.500 DEBUG [RTP] Media negotiation started. call_id=CALL-20240315-002 codec=AMR-NB
+2024-03-15 09:15:01.000 INFO [Signaling] 100 Trying received. call_id=CALL-20240315-002
+2024-03-15 09:15:05.000 WARN [Signaling] Timeout waiting for response. call_id=CALL-20240315-002 timeout=4000ms
+2024-03-15 09:15:05.100 INFO [Signaling] Retransmitting INVITE. call_id=CALL-20240315-002 attempt=2
+2024-03-15 09:15:09.000 ERROR [Signaling] SIP 408 Request Timeout. call_id=CALL-20240315-002
+2024-03-15 09:15:09.050 ERROR [CallManager] Call setup failed. call_id=CALL-20240315-002 reason=timeout
+2024-03-15 09:15:09.100 INFO [CallManager] Releasing resources. call_id=CALL-20240315-002
+
+2024-03-15 09:20:00.000 INFO [CallManager] Call initiated. call_id=CALL-20240315-003 session_id=SES-C300
+2024-03-15 09:20:00.200 INFO [Signaling] SIP INVITE sent. call_id=CALL-20240315-003
+2024-03-15 09:20:01.000 INFO [Signaling] 100 Trying received. call_id=CALL-20240315-003
+2024-03-15 09:20:02.000 INFO [Signaling] 180 Ringing received. call_id=CALL-20240315-003
+2024-03-15 09:20:04.000 INFO [Signaling] 200 OK received. call_id=CALL-20240315-003
+2024-03-15 09:20:04.100 INFO [RTP] Media session established. call_id=CALL-20240315-003 local_port=5070 remote_port=5072
+2024-03-15 09:20:04.200 INFO [CallManager] Call connected. call_id=CALL-20240315-003
+2024-03-15 09:22:00.000 ERROR [RTP] Jitter buffer overflow. call_id=CALL-20240315-003 buffer_ms=200 threshold_ms=150
+2024-03-15 09:22:00.500 ERROR [QoS] Severe quality degradation. call_id=CALL-20240315-003 mos=1.8
+2024-03-15 09:22:01.000 WARN [Handover] Handover triggered. call_id=CALL-20240315-003 from_cell=CELL-A1 to_cell=CELL-B2
+2024-03-15 09:22:01.500 ERROR [Handover] Handover failed. call_id=CALL-20240315-003 reason=target_cell_congested
+2024-03-15 09:22:02.000 FATAL [CallManager] Call dropped. call_id=CALL-20240315-003 reason=handover_failure
+2024-03-15 09:22:02.100 INFO [CallManager] Releasing resources. call_id=CALL-20240315-003
+
+2024-03-15 09:30:00.000 INFO [CallManager] Call initiated. call_id=CALL-20240315-004 session_id=SES-D400
+2024-03-15 09:30:00.100 INFO [Signaling] SIP INVITE sent. call_id=CALL-20240315-004
+2024-03-15 09:30:01.000 INFO [Signaling] 100 Trying received. call_id=CALL-20240315-004
+2024-03-15 09:30:02.000 INFO [Signaling] 180 Ringing received. call_id=CALL-20240315-004
+2024-03-15 09:30:05.000 INFO [Signaling] 200 OK received. call_id=CALL-20240315-004
+2024-03-15 09:30:05.100 INFO [RTP] Media session established. call_id=CALL-20240315-004
+2024-03-15 09:30:05.200 INFO [CallManager] Call connected. call_id=CALL-20240315-004
+2024-03-15 09:35:00.000 WARN [RTP] High latency detected. call_id=CALL-20240315-004 latency_ms=350
+2024-03-15 09:35:01.000 ERROR [RTP] Packet loss burst. call_id=CALL-20240315-004 loss_rate=15%
+2024-03-15 09:35:02.000 WARN [Handover] Handover triggered. call_id=CALL-20240315-004 from_cell=CELL-C3 to_cell=CELL-D4
+2024-03-15 09:35:02.500 INFO [Handover] Handover in progress. call_id=CALL-20240315-004
+2024-03-15 09:35:03.000 INFO [Handover] Handover completed successfully. call_id=CALL-20240315-004
+2024-03-15 09:35:03.100 INFO [RTP] Media re-established after handover. call_id=CALL-20240315-004 new_cell=CELL-D4
+2024-03-15 09:40:00.000 INFO [Signaling] BYE sent. call_id=CALL-20240315-004
+2024-03-15 09:40:00.100 INFO [CallManager] Call terminated normally. call_id=CALL-20240315-004 duration=595s
