@@ -145,12 +145,14 @@ Analyze the target call's logs and produce a JSON response with:
 
 Respond ONLY with valid JSON."""
 
+        raw = ""
         try:
             raw = self.ctx.llm.ask(prompt, system=system)
-            # Try to extract JSON from the response
+            # Try to extract JSON from the response using regex
             raw_clean = raw.strip()
-            if raw_clean.startswith("```"):
-                raw_clean = raw_clean.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+            json_match = re.search(r"\{[\s\S]*\}", raw_clean)
+            if json_match:
+                raw_clean = json_match.group(0)
 
             data = json.loads(raw_clean)
             return AnalysisResult(
@@ -161,7 +163,7 @@ Respond ONLY with valid JSON."""
                 confidence=float(data.get("confidence", 0.5)),
                 raw_analysis=raw,
             )
-        except (json.JSONDecodeError, Exception) as e:
+        except Exception as e:
             self._log(f"LLM analysis parse error: {e}", "warning")
             return AnalysisResult(
                 target_call_id=call_id,
@@ -169,5 +171,5 @@ Respond ONLY with valid JSON."""
                 root_cause="See raw analysis.",
                 action_items=["Review raw analysis output manually."],
                 confidence=0.0,
-                raw_analysis=raw if "raw" in dir() else str(e),
+                raw_analysis=raw or str(e),
             )
